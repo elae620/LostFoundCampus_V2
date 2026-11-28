@@ -437,6 +437,8 @@ public class PublishActivity extends AppCompatActivity {
         String hint = getString(R.string.ai_suggestion_chip);
         b.tilTitle.setHelperText(draft.titleIsAiSuggestion() ? hint : null);
         b.tilColor.setHelperText(draft.colorIsAiSuggestion() ? hint : null);
+        // Une catégorie est choisie (par l'utilisateur ou par l'IA) : plus d'erreur.
+        if (draft.category != null) categoryError = false;
         // Sous le Spinner : l'erreur (contour rouge) passe avant l'aide de l'IA.
         b.spCategory.setBackgroundResource(categoryError ? R.drawable.bg_spinner_field_error : R.drawable.bg_spinner_field);
         b.txtCategoryHelper.setText(categoryError ? getString(R.string.error_category) : hint);
