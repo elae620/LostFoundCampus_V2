@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Supabase et tuiles OpenStreetMap. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Afficher « Carte indisponible » quand le réseau est absent. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Préremplir le lieu de « J'ai trouvé un objet » et le bouton « Ma position ». -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LostFoundCampus">
+
+        <!-- Les 10 Activities de l'application. AuthActivity est la première ouverte (lanceur). -->
+        <activity
+            android:name=".activities.AuthActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".activities.HomeActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activities.PublishActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activities.PhotoActivity" />
+        <activity android:name=".activities.LocationPickerActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activities.DetailActivity" />
+        <activity android:name=".activities.MatchesActivity" />
+        <activity android:name=".activities.MessagesActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activities.ChatActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activities.ProfileActivity" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Fichier temporaire partagé avec l'appareil photo (Intent implicite TakePicture). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

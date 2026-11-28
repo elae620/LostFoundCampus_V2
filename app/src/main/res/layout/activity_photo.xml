@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PhotoActivity : trois volets sur la même photo plein écran (aperçu, cadrage, analyse IA). -->
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/flipper"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lf_violet_900">
+
+    <include
+        android:id="@+id/preview"
+        layout="@layout/content_photo_preview" />
+
+    <include
+        android:id="@+id/crop"
+        layout="@layout/content_crop" />
+
+    <include
+        android:id="@+id/analysis"
+        layout="@layout/content_ai_analysis" />
+</ViewFlipper>

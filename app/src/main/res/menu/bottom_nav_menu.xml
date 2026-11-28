@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tabHome"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/tabPublish"
+        android:icon="@drawable/ic_publish"
+        android:title="@string/nav_publish" />
+    <item
+        android:id="@+id/tabMessages"
+        android:icon="@drawable/ic_chat"
+        android:title="@string/nav_messages" />
+    <item
+        android:id="@+id/tabProfile"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile" />
+</menu>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AuthActivity : trois volets (connexion, inscription, mot de passe oublié) dans un ViewFlipper.
+     Un seul volet est visible à la fois ; chaque volet garde le design de la version 1. -->
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/flipper"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/login"
+        layout="@layout/content_login" />
+
+    <include
+        android:id="@+id/register"
+        layout="@layout/content_register" />
+
+    <include
+        android:id="@+id/forgot"
+        layout="@layout/content_forgot_password" />
+</ViewFlipper>
